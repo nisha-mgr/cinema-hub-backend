@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cinema Application Status</title>
+</head>
+<body>
+
+    <h1>Cinema Application Status</h1>
+
+    <p>Cinema: {{ application.name }}</p>
+
+    <p>Status: {{ application.status }}</p>
+
+    {% if application.status == "pending" %}
+        <p>Your application is waiting for admin approval.</p>
+
+    {% elif application.status == "rejected" %}
+        <p>Your application has been rejected.</p>
+    {% endif %}
+
+    <a href="{% url 'logout' %}">Logout</a>
+
+</body>
+</html>
