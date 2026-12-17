@@ -196,8 +196,47 @@ def customer_profile(request):
     ).first()
 
     if customer:
+        edit = request.GET.get("edit") == "true"
+
         return render(request, "customer/profile.html", {
-            "customer": customer
+            "customer": customer,
+            "edit": edit
         })
 
     return redirect("home")
+
+
+@login_required
+def customer_profile_update(request):
+
+    customer = Customer.objects.filter(
+        user=request.user
+    ).first()
+
+    if not customer:
+        return redirect("home")
+
+    if request.method == "POST":
+
+        email = request.POST.get("email")
+        phone = request.POST.get("phone")
+
+        if User.objects.filter(email=email).exclude(
+            id=request.user.id
+        ).exists():
+
+            return render(request, "customer/profile.html", {
+                "customer": customer,
+                "error": "Email already exists.",
+                "edit": True
+            })
+
+        request.user.email = email
+        request.user.save()
+
+        customer.phone = phone
+        customer.save()
+
+        return redirect("customer-profile")
+
+    return redirect("customer-profile")
