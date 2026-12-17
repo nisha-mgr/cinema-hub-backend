@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cinema Dashboard</title>
+</head>
+<body>
+
+    <h1>Welcome to {{ cinema.name }}</h1>
+
+    <h2>Cinema Information</h2>
+
+    <p>Name: {{ cinema.name }}</p>
+    <p>Address: {{ cinema.address }}</p>
+    <p>City: {{ cinema.city }}</p>
+    <p>Phone: {{ cinema.phone }}</p>
+    <p>Email: {{ cinema.email }}</p>
+
+    <a href="{% url 'logout' %}">Logout</a>
+
+</body>
+</html>

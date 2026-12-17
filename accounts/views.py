@@ -1,8 +1,8 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth.models import User
 from django.contrib.auth import login, authenticate, logout
-from .models import Customer, CinemaApplication
-
+from django.contrib.auth.decorators import login_required
+from .models import Customer, Cinema, CinemaApplication
 
 
 def customer_register(request):
@@ -104,7 +104,31 @@ def user_login(request):
         )
 
         if user is not None:
+
             login(request, user)
+
+            # Admin
+            if user.is_superuser or user.is_staff:
+                return redirect("/admin/")
+
+            # Approved Cinema Manager
+            cinema = Cinema.objects.filter(
+                manager=user,
+                is_active=True
+            ).first()
+
+            if cinema:
+                return redirect("cinema-dashboard")
+
+            # Pending or Rejected Manager
+            application = CinemaApplication.objects.filter(
+                manager=user
+            ).first()
+
+            if application:
+                return redirect("cinema-dashboard")
+
+            # Customer
             return redirect("home")
 
         else:
@@ -113,10 +137,35 @@ def user_login(request):
             })
 
     return render(request, "login.html")
-
+    
 
 def user_logout(request):
 
     logout(request)
+
+    return redirect("home")
+
+
+@login_required
+def cinema_dashboard(request):
+
+    cinema = Cinema.objects.filter(
+        manager=request.user,
+        is_active=True
+    ).first()
+
+    if cinema:
+        return render(request, "cinema/dashboard.html", {
+            "cinema": cinema
+        })
+
+    application = CinemaApplication.objects.filter(
+        manager=request.user
+    ).first()
+
+    if application:
+        return render(request, "cinema/status.html", {
+            "application": application
+        })
 
     return redirect("home")
