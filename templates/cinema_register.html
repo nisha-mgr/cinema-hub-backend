@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cinema Registration</title>
+</head>
+<body>
+
+    <h1>Cinema Registration</h1>
+
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <h3>Manager Details</h3>
+
+        Username:
+        <input type="text" name="username" required>
+        <br><br>
+
+        Email:
+        <input type="email" name="email" required>
+        <br><br>
+
+        Password:
+        <input type="password" name="password" required>
+        <br><br>
+
+        <h3>Cinema Details</h3>
+
+        Cinema Name:
+        <input type="text" name="name" required>
+        <br><br>
+
+        Address:
+        <input type="text" name="address" required>
+        <br><br>
+
+        City:
+        <input type="text" name="city" required>
+        <br><br>
+
+        Phone:
+        <input type="text" name="phone">
+        <br><br>
+
+        Cinema Email:
+        <input type="email" name="cinema_email">
+        <br><br>
+
+        <button type="submit">Submit Application</button>
+    </form>
+
+</body>
+</html>

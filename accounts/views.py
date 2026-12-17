@@ -1,3 +1,122 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
+from django.contrib.auth.models import User
+from django.contrib.auth import login, authenticate, logout
+from .models import Customer, CinemaApplication
 
-# Create your views here.
+
+
+def customer_register(request):
+
+    if request.method == "POST":
+
+        username = request.POST.get("username")
+        email = request.POST.get("email")
+        password = request.POST.get("password")
+        phone = request.POST.get("phone")
+
+        if User.objects.filter(username=username).exists():
+            return render(request, "customer_register.html", {
+                "error": "Username already exists."
+            })
+
+        if User.objects.filter(email=email).exists():
+            return render(request, "customer_register.html", {
+                "error": "Email already exists."
+            })
+
+        user = User.objects.create_user(
+            username=username,
+            email=email,
+            password=password
+        )
+
+        Customer.objects.create(
+            user=user,
+            phone=phone
+        )
+
+        login(request, user)
+
+        return redirect("home")
+
+    return render(request, "customer_register.html")
+
+
+def cinema_register(request):
+
+    if request.method == "POST":
+
+        username = request.POST.get("username")
+        email = request.POST.get("email")
+        password = request.POST.get("password")
+
+        name = request.POST.get("name")
+        address = request.POST.get("address")
+        city = request.POST.get("city")
+        phone = request.POST.get("phone")
+        cinema_email = request.POST.get("cinema_email")
+
+        if User.objects.filter(username=username).exists():
+            return render(request, "cinema_register.html", {
+                "error": "Username already exists."
+            })
+
+        if User.objects.filter(email=email).exists():
+            return render(request, "cinema_register.html", {
+                "error": "Email already exists."
+            })
+
+        user = User.objects.create_user(
+            username=username,
+            email=email,
+            password=password
+        )
+
+        CinemaApplication.objects.create(
+            name=name,
+            address=address,
+            city=city,
+            phone=phone,
+            email=cinema_email,
+            manager=user
+        )
+
+        return redirect("login")
+
+    return render(request, "cinema_register.html")
+
+def home(request):
+
+    return render(request, "home.html")
+
+
+def user_login(request):
+
+    if request.method == "POST":
+
+        username = request.POST.get("username")
+        password = request.POST.get("password")
+
+        user = authenticate(
+            request,
+            username=username,
+            password=password
+        )
+
+        if user is not None:
+            login(request, user)
+            return redirect("home")
+
+        else:
+            return render(request, "login.html", {
+                "error": "Invalid username or password."
+            })
+
+    return render(request, "login.html")
+
+
+def user_logout(request):
+
+    logout(request)
+
+    return redirect("home")
