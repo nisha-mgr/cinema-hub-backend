@@ -1,0 +1,14 @@
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Virtual environment
+venv/
+env/
+cinema_hub_venv/
+
+# Django database
+db.sqlite3
+
+# Environment variables
+.env
