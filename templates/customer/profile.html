@@ -1,0 +1,28 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile | CinemaHUB</title>
+</head>
+<body>
+
+    <h1>My Profile</h1>
+
+    <h2>Personal Information</h2>
+
+    <p><strong>Username:</strong> {{ customer.user.username }}</p>
+
+    <p><strong>Email:</strong> {{ customer.user.email }}</p>
+
+    <p><strong>Phone:</strong> {{ customer.phone }}</p>
+
+    <br>
+
+    <a href="{% url 'customer-dashboard' %}">Back to Dashboard</a>
+
+    <br><br>
+
+    <a href="{% url 'logout' %}">Logout</a>
+
+</body>
+</html>
