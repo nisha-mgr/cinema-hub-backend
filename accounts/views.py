@@ -1,3 +1,4 @@
+
 from django.shortcuts import render, redirect
 from django.contrib.auth.models import User
 from django.contrib.auth import login, authenticate, logout
@@ -37,7 +38,7 @@ def customer_register(request):
 
         login(request, user)
 
-        return redirect("home")
+        return redirect("customer-dashboard")
 
     return render(request, "customer_register.html")
 
@@ -85,6 +86,7 @@ def cinema_register(request):
 
     return render(request, "cinema_register.html")
 
+
 def home(request):
 
     return render(request, "home.html")
@@ -129,7 +131,7 @@ def user_login(request):
                 return redirect("cinema-dashboard")
 
             # Customer
-            return redirect("home")
+            return redirect("customer-dashboard")
 
         else:
             return render(request, "login.html", {
@@ -137,7 +139,7 @@ def user_login(request):
             })
 
     return render(request, "login.html")
-    
+
 
 def user_logout(request):
 
@@ -166,6 +168,36 @@ def cinema_dashboard(request):
     if application:
         return render(request, "cinema/status.html", {
             "application": application
+        })
+
+    return redirect("home")
+
+
+@login_required
+def customer_dashboard(request):
+
+    customer = Customer.objects.filter(
+        user=request.user
+    ).first()
+
+    if customer:
+        return render(request, "customer/dashboard.html", {
+            "customer": customer
+        })
+
+    return redirect("home")
+
+
+@login_required
+def customer_profile(request):
+
+    customer = Customer.objects.filter(
+        user=request.user
+    ).first()
+
+    if customer:
+        return render(request, "customer/profile.html", {
+            "customer": customer
         })
 
     return redirect("home")
